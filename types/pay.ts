@@ -5,7 +5,7 @@
 // the two systems are merged.
 // ============================================================
 
-export type PayMembershipTier = 'individual' | 'sme' | 'corporate';
+export type PayMembershipTier = 'individual' | 'sme' | 'sme_plus' | 'corporate';
 export type BillingInterval = 'monthly' | 'yearly';
 export type PayMembershipStatus =
   | 'pending'

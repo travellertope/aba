@@ -30,8 +30,8 @@ export const TIER_CONFIG: Record<PayMembershipTier, MembershipTierConfig> = {
   sme: {
     id: 'sme',
     name: 'SME Membership',
-    description: 'For entrepreneurs with one+ year in business, or 1–20 employees.',
-    eligibility: '1–20 employees',
+    description: 'For entrepreneurs with one+ year in business, or 1–5 members.',
+    eligibility: '1–5 members',
     benefits: [
       'Everything in Individual, plus:',
       'Tailored business growth & scaling support',
@@ -43,6 +43,22 @@ export const TIER_CONFIG: Record<PayMembershipTier, MembershipTierConfig> = {
     prices: {
       monthly: { amountPence: 2500, label: '£25/month' },
       yearly: { amountPence: 30000, label: '£300/year' },
+    },
+  },
+  sme_plus: {
+    id: 'sme_plus',
+    name: 'SME Plus Membership',
+    description: 'For growing businesses with 5–10 members.',
+    eligibility: '5–10 members',
+    benefits: [
+      'Everything in SME, plus:',
+      'Dedicated account manager & quarterly business reviews',
+      'Enhanced brand visibility across ABA platforms',
+      'Priority access to investor introductions & funding panels',
+      'Multi-seat member directory listings',
+    ],
+    prices: {
+      yearly: { amountPence: 50000, label: '£500/year' },
     },
   },
   corporate: {
@@ -75,6 +91,9 @@ const PRICE_ID_ENV: Record<PayMembershipTier, Partial<Record<BillingInterval, st
   sme: {
     monthly: process.env.STRIPE_PRICE_SME_MONTHLY,
     yearly: process.env.STRIPE_PRICE_SME_YEARLY,
+  },
+  sme_plus: {
+    yearly: process.env.STRIPE_PRICE_SME_PLUS_YEARLY,
   },
   corporate: {
     yearly: process.env.STRIPE_PRICE_CORPORATE_YEARLY,

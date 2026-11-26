@@ -21,7 +21,7 @@ export const registrationSchema = z.object({
     .optional()
     .default('')
     .refine((v) => !v || /^https?:\/\//i.test(v) || !v.includes(' '), 'Invalid website address'),
-  tier: z.enum(['individual', 'sme', 'corporate']),
+  tier: z.enum(['individual', 'sme', 'sme_plus', 'corporate']),
   interval: z.enum(['monthly', 'yearly']),
 });
 

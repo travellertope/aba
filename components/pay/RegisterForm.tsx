@@ -63,7 +63,7 @@ export default function RegisterForm({
         {/* ── Form column ── */}
         <div className="min-w-0">
           <Panel title="Choose your membership" hint="You can switch tiers any time before paying.">
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {tierList.map((t) => (
                 <button
                   type="button"
